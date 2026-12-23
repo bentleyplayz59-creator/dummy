@@ -22,7 +22,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
@@ -35,20 +34,13 @@ android {
         jvmTarget = "17"
     }
 
-    buildFeatures {
-        viewBinding = true
-    }
-
     packaging {
         resources {
-            excludes += listOf(
+            excludes += setOf(
                 "META-INF/INDEX.LIST",
                 "META-INF/*.SF",
                 "META-INF/*.DSA",
-                "META-INF/*.RSA",
-                "META-INF/DEPENDENCIES",
-                "META-INF/LICENSE*",
-                "META-INF/NOTICE*"
+                "META-INF/*.RSA"
             )
         }
     }
@@ -59,7 +51,6 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("com.android.tools.build:apksig:8.2.2")
-    implementation("org.bouncycastle:bcpkix-jdk18on:1.77")
 }
