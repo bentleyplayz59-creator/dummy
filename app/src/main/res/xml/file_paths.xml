@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <cache-path name="generated_apks" path="generated_apks/" />
-    <external-path name="downloads" path="Download/" />
+    <cache-path name="generated_apks" path="apks/" />
+    <external-files-path name="external_apks" path="apks/" />
+    <files-path name="internal_apks" path="apks/" />
 </paths>
