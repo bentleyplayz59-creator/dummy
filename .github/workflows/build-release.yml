@@ -1,0 +1,54 @@
+name: Build Dummy APK Factory
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Generate Gradle Wrapper
+        run: gradle wrapper --gradle-version 8.5
+
+      - name: Build Base Dummy Template APK
+        run: |
+          mkdir -p template-build/app/src
+          cp template-app/build.gradle.kts template-build/app/build.gradle.kts
+          cp -r template-app/src/* template-build/app/src/
+          cp settings.gradle.kts template-build/settings.gradle.kts
+          cp build.gradle.kts template-build/build.gradle.kts
+          cp gradle.properties template-build/gradle.properties
+          cp -r gradle template-build/
+          cp gradlew template-build/
+          chmod +x template-build/gradlew
+          cd template-build && ./gradlew assembleRelease --no-daemon
+          mkdir -p ../app/src/main/assets
+          cp app/build/outputs/apk/release/app-release-unsigned.apk ../app/src/main/assets/dummy_template.apk
+
+      - name: Build Dummy APK Factory Release APK
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Dummy APK Factory v1.0.${{ github.run_number }}
+          files: app/build/outputs/apk/release/app-release.apk
+          generate_release_notes: true
