@@ -1,14 +1,13 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 android {
-    namespace = "com.template.dummyplaceholder"
+    namespace = "com.dummytemplate.placeholder"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.template.dummyplaceholder"
+        applicationId = "com.dummytemplate.placeholder"
         minSdk = 21
         targetSdk = 34
         versionCode = 1
@@ -18,6 +17,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 
@@ -25,11 +25,4 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-}
-
-dependencies {
 }
