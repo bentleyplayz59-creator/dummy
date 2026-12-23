@@ -48,7 +48,7 @@ jobs:
             -keypass factorypass123 \
             -dname "CN=DummyApkFactory, OU=Mobile, O=DummyFactory, L=NY, ST=NY, C=US"
 
-      - name: Build & sign Dummy APK Factory
+      - name: Build & sign Dummy APK Factory Hehe
         run: |
           gradle :app:assembleRelease --no-daemon
           BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
@@ -71,3 +71,5 @@ jobs:
             Automated build of **Dummy APK Factory** (Run #${{ github.run_number }}).
             Download `app-release.apk` below and install it on your Android device.
           files: app-release.apk
+
+
