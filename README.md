@@ -1,15 +1,15 @@
 # Dummy APK Factory
 
-An Android application that generates and signs standalone dummy APKs directly on your phone—without needing a PC, server, or GitHub PATs.
+Generate multiple standalone, installable dummy Android APKs directly on your device—completely offline, with zero GitHub Personal Access Tokens (PATs) required.
 
 ## Features
-- **Dummy Display Name**: Set any custom app label shown on the Android launcher.
-- **Dummy Display Logo**: Pick any image from your phone's gallery to use as the app icon.
-- **Random `com.*` Package Names Toggle**: Automatically generate unique `com.<word>.<word><id>` package names, or specify a custom base package name.
-- **Batch Count**: Generate 1 to 50 distinct dummy APKs in one tap, each individually signed with Android v1/v2/v3 signatures so you can install or share them immediately.
+- **Dummy Display Name**: Set any custom app launcher name.
+- **Dummy Display Logo**: Pick any image from your phone gallery (or use the built-in default icon).
+- **Random `com.*` Toggle**: Automatically generate unique randomized `com.<word>.<word>` package names for every APK, or specify a custom base package name.
+- **Batch Count (1–50)**: Generate multiple copies of the same dummy app with distinct package names and fresh v1/v2/v3 APK signatures in one tap.
+- **Zero-PAT GitHub Actions Release**: Pushing to `main` (or running the workflow manually) builds `app-release.apk` and attaches it directly to your repository's **Releases** tab.
 
-## How to Build the APK via GitHub Actions (No PATs Needed)
-1. Create a new repository on GitHub and upload all files from this ZIP.
-2. GitHub Actions will automatically trigger on push (or you can trigger **Build Dummy APK Factory** manually under the **Actions** tab).
-3. The workflow uses GitHub's built-in automatic `GITHUB_TOKEN` (`permissions: contents: write`)—no Personal Access Tokens required.
-4. Once finished, open the **Releases** tab in your repository to download `app-release.apk`.
+## How to Build on GitHub
+1. Push this repository to GitHub (including the `.github/workflows/build-release.yml` file).
+2. Open the **Actions** tab and wait for **Build Dummy APK Factory** to complete.
+3. Download `app-release.apk` from the **Releases** tab and install it on your Android device.
