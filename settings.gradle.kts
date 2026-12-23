@@ -12,5 +12,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
+
 rootProject.name = "DummyApkFactory"
 include(":app")
+include(":template-app")
